@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Custom styles to match the mobile UI */
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Main container simulating the phone */
+.mobile-shell {
+  width: 450px;
+  height: 844px;
+  border: 12px solid black;
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  background-color: #f7f8fa;
+}
+
+/* Adding the notch at the top of the phone */
+.mobile-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 25px;
+  background: black;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  z-index: 10;
+}
+
+#watson-chat-content .sender-name {
+  display: none !important; /* Hide sender names globally */
+}
+
+/* Smooth fade/slide-in for floating chat bubble */
+.chat-bubble {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  animation: chat-bubble-in 280ms ease-out forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes chat-bubble-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-bubble {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

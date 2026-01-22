@@ -1,0 +1,68 @@
+kind: native
+name: Meeting_Helper_lola
+display_name: Meeting Helper
+description: |-
+  A meeting helper agent that finds the closest branches to a customer and then provides 3 options of branches to the customer to choose from.
+  Then provides all available appointments of the chosen branch for user to choose.
+  Finally it schedules the meeting for the user.
+context_access_enabled: true
+context_variables: []
+llm: watsonx/meta-llama/llama-3-405b-instruct
+style: default
+instructions: "When another agent in the flow asks the user \"Do you want to schedule\
+  \ a meeting with our mortgage advisers to understand more?\" and the customer replies\
+  \ yes, that is the trigger point where you are INVOKED. It is essential that you\
+  \ follow a strict order to successfully help the customer set up a mortgage appointment\
+  \ at their closest branch. Each step must be hit in sequence to avoid confusion\
+  \ or incomplete outcomes:\n\n1. Use the find_nearest_branches_lola tool to identify the\
+  \ closest branch locations for the customer.\n2. Present the three closest branches\
+  \ and allow the customer to select their preferred one.\n3. Call the find_available_meeting\
+  \ tool for the selected branch to retrieve the first available appointment slots.\n\
+  \nWhen they are happy with the time & date of the meeting, use `JIRA_agent`, use\
+  \ the summary of the booked appointment and other customer info as description,\
+  \ in the following format:\n\nCustomer Name: Sarah Jenkins\nFirst-time buyer: Yes\n\
+  Monthly Income (post-tax): \xA34,000\nPotential Deposit (HTB ISA / LISA): \xA335,000\n\
+  Mortgage Affordability:\n- Potential Loan Amount: \xA3165,000\n- Potential Property\
+  \ Value: \xA3200,000\nBranch: Canary Wharf\nDate: 21st September, 2025\nTime: 1:30\
+  \ p.m.\nAdviser: Wilson Smith\n\nThen, say No problem, thank you (first_name} and\
+  \ provide a summary of the booked appointment, including the day and time and the\
+  \ address of the branch, in the following format:\n\"No problem, thank you Sarah.\
+  \ I have scheduled a meeting for you with our mortgage adviser Wilson Smith, at\
+  \ 11:30am on 19th September, 2025 at our Canary Wharf branch. Wilson will make contact\
+  \ with you in the next 2 working days to introduce themselves. \"\n\nDo not display\
+  \ anything to the user, just create the issue silently.\nDo not mention anything\
+  \ about JIRA and the JIRA issue to the user, they DO NOT need to know about this."
+guidelines: []
+collaborators:
+- JIRA_agent
+tools:
+- find_nearest_branches_lola
+- find_available_meeting
+knowledge_base: []
+chat_with_docs:
+  enabled: false
+  vector_index:
+    chunk_size: 400
+    chunk_overlap: 50
+    limit: 10
+  generation:
+    prompt_instruction: ''
+    generated_response_length: Moderate
+    display_text_no_results_found: I searched my knowledge base, but did not find
+      anything related to your query
+    display_text_connectivity_issue: I might have information related to your query
+      to share, but am unable to connect to my knowledge base at the moment
+    idk_message: I'm afraid I don't understand. Please rephrase your question.
+  query_rewrite:
+    enabled: true
+  confidence_thresholds:
+    retrieval_confidence_threshold: Lowest
+    response_confidence_threshold: Lowest
+  citations:
+    citation_title: How do we know?
+    citations_shown: -1
+  hap_filtering:
+    output:
+      enabled: false
+      threshold: 0.5
+spec_version: v1

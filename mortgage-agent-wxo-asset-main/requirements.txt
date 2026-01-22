@@ -1,0 +1,2 @@
+geopy
+ibm-watsonx-orchestrate==1.9.0

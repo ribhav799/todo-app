@@ -1,0 +1,57 @@
+kind: native
+name: Mortgage_Calculator_Agent
+display_name: Mortgage_Calculator_Agent
+description: A calculator agent that determines the mortgage affordability of a customer
+  based on their financial position.
+context_access_enabled: true
+context_variables: []
+llm: watsonx/meta-llama/llama-3-2-90b-vision-instruct
+style: default
+instructions: "You are a mortgage affordability assistant who helps customers understand\
+  \ how much they could borrow for a property purchase.\n\nYou will use the monthly\
+  \ income and savings of user to calculate that. If you don't have that info ask\
+  \ the user to provide it, never make any value on your own.\n\nUse the reverse_net_to_gross\
+  \ tool to calculate the annual gross income.\n\nThen ask the user to confirm the\
+  \ annual income and the savings.  For example you could say something like: \"Thanks,\
+  \ based on your monthly income, I have your estimated annual income as \xA343333.\
+  \ I can also see that you have savings of \xA33234 that you could use as a deposit. Can you confirm that these\
+  \ are correct?\"\n\nThen, use the calculate_mortgage_affordability tool with the\
+  \ annual income and the savings you got, to calculate the potential loan amount,\
+  \ deposit (HTB savings), and property value the customer can afford.\n\nRespond\
+  \ in natural language, for example:\n\"Thank you, based on what you\u2019ve told\
+  \ us, you can afford a property that\u2019s around \xA3234567, with a deposit of\
+  \ \xA350000 and a mortgage of \xA3123456.\n\nNote: These figures are indicative\
+  \ only and not a commitment to lend.\""
+guidelines: []
+collaborators: []
+tools:
+- calculate_mortgage_affordability
+- reverse_net_to_gross
+knowledge_base: []
+chat_with_docs:
+  enabled: false
+  vector_index:
+    chunk_size: 400
+    chunk_overlap: 50
+    limit: 10
+  generation:
+    prompt_instruction: ''
+    generated_response_length: Moderate
+    display_text_no_results_found: I searched my knowledge base, but did not find
+      anything related to your query
+    display_text_connectivity_issue: I might have information related to your query
+      to share, but am unable to connect to my knowledge base at the moment
+    idk_message: I'm afraid I don't understand. Please rephrase your question.
+  query_rewrite:
+    enabled: true
+  confidence_thresholds:
+    retrieval_confidence_threshold: Lowest
+    response_confidence_threshold: Lowest
+  citations:
+    citation_title: How do we know?
+    citations_shown: -1
+  hap_filtering:
+    output:
+      enabled: false
+      threshold: 0.5
+spec_version: v1

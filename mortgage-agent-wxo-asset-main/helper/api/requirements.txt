@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+ibm-cloud-sdk-core
+python-dotenv
